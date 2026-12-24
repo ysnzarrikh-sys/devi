@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2018">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ديڤي">
+<meta name="description" content="تبع الديڤيات ديال الكليان، عرف شكون خاصو رد اليوم، و صيفط الريلانص ف واتساب بكليك. البيانات كتبقى ف الهاتف ديالك.">
+<title>ديڤي — الديڤيات و الريلانص</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b2018'/%3E%3Cpath d='M18 22h20M18 32h14M18 42h9' stroke='%23e0b268' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='42' r='7' fill='none' stroke='%23e0b268' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f2ea; --card:#fffdf8; --ink:#221f1a; --muted:#7c7367; --line:#e7dfd0;
+    --dark:#2b2018; --dark2:#3d2d20; --gold:#e0b268; --accent:#a8471f; --accent2:#c9622f;
+    --green:#2f6b47; --greenbg:#e9f2ec; --amber:#b8791c; --amberbg:#fbf1de;
+    --gray:#6f6a63; --graybg:#efebe3; --red:#a5352a;
+    --shadow:0 1px 2px rgba(34,31,26,.05), 0 10px 26px rgba(34,31,26,.07);
+    --r:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14110e; --card:#1e1a16; --ink:#f2ece1; --muted:#a49a8c; --line:#302a23;
+      --dark:#241b14; --dark2:#33261c; --gold:#e0b268; --accent:#e0764a; --accent2:#c9622f;
+      --green:#6fbf8e; --greenbg:#1b2a21; --amber:#e0a44a; --amberbg:#2a2317;
+      --gray:#a49a8c; --graybg:#26211b; --red:#e0796a;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"SF Arabic","Geeza Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:manipulation;
+  }
+  #app{max-width:520px;margin:0 auto;padding:0 14px calc(104px + env(safe-area-inset-bottom))}
+  h1,h2,h3,p{margin:0}
+  button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+
+  .top{padding:calc(12px + env(safe-area-inset-top)) 2px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px}
+  .brand .mark{width:32px;height:32px;border-radius:10px;background:var(--dark);display:grid;place-items:center;flex:none}
+  .brand b{font-size:17px;letter-spacing:-.2px;display:block;line-height:1.2}
+  .brand small{display:block;color:var(--muted);font-size:11.5px;line-height:1.2}
+  .iconbtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--muted);flex:none}
+  .iconbtn:active{background:var(--line)}
+
+  .hero{
+    position:relative;overflow:hidden;border-radius:26px;padding:16px 18px 14px;margin-top:8px;
+    background:radial-gradient(120% 150% at 0% 0%, #4a3626 0%, #2b2018 60%, #241a13 100%);
+    color:#fff;box-shadow:0 14px 34px rgba(43,32,24,.28);
+  }
+  .hero:after{content:"";position:absolute;inset:-60px -60px auto auto;width:180px;height:180px;border-radius:50%;background:rgba(224,178,104,.10)}
+  .hero .cap{font-size:12.5px;opacity:.72;display:flex;align-items:center;gap:6px}
+  .hero .big{display:flex;align-items:baseline;justify-content:flex-start;gap:6px;margin-top:2px}
+  .hero .big b{font-size:36px;font-weight:700;letter-spacing:-1.2px;line-height:1.15}
+  .hero .big span{font-size:14.5px;font-weight:400;opacity:.7}
+  .hero .row{display:flex;gap:10px;margin-top:12px;position:relative;z-index:1}
+  .hero .cell{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:8px 9px;min-width:0}
+  .hero .cell b{display:block;font-size:19px;line-height:1.2}
+  .hero .cell small{display:block;font-size:10.5px;opacity:.72;line-height:1.25;white-space:nowrap}
+  .hero .cell.hot b{color:var(--gold)}
+
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:13.5px;white-space:nowrap}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+  .chip .n{opacity:.6;font-size:12px}
+
+  .list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card .stripe{position:absolute;inset:0 auto 0 0;width:4px;background:var(--amber)}
+  .card.won .stripe{background:var(--green)}
+  .card.lost .stripe{background:var(--gray)}
+  .card.due{box-shadow:0 0 0 1.5px var(--gold), var(--shadow)}
+  .card .r1{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card .who{font-weight:650;font-size:16.5px;letter-spacing:-.2px}
+  .card .job{color:var(--muted);font-size:13px;margin-top:1px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .card .amt{font-size:19px;font-weight:700;white-space:nowrap;letter-spacing:-.5px}
+  .card .amt i{font-style:normal;font-size:12px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .tag{font-size:11.5px;padding:3px 8px;border-radius:8px;background:var(--graybg);color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+  .tag.due{background:var(--amberbg);color:var(--amber);font-weight:600}
+  .tag.ok{background:var(--greenbg);color:var(--green)}
+  .tag.warn{background:var(--amberbg);color:var(--red)}
+  .acts{display:flex;gap:7px;margin-top:11px}
+  .btn{flex:1;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--bg);white-space:nowrap;padding:0 6px;min-width:0}
+  .btn:active{transform:scale(.985)}
+  .btn.wa{background:var(--dark);border-color:var(--dark);color:#fff;flex:1.45}
+  .btn.ok{background:var(--greenbg);border-color:transparent;color:var(--green)}
+  .btn.no{background:var(--graybg);border-color:transparent;color:var(--muted)}
+  .btn.sm{flex:none;height:34px;padding:0 12px;font-size:13px}
+  .btn.ghost{background:transparent}
+
+  .empty{text-align:center;padding:34px 16px;color:var(--muted)}
+  .empty .ic{width:56px;height:56px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 12px;color:var(--accent)}
+  .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+  .empty p{font-size:13.5px;max-width:280px;margin:0 auto}
+
+  .nav{position:fixed;inset:auto 0 0 0;z-index:40;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to top, var(--bg) 62%, transparent)}
+  .nav .in{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;align-items:center;padding:5px}
+  .nav button{flex:1;height:52px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--muted)}
+  .nav button.on{color:var(--ink);font-weight:600;background:var(--bg)}
+  .nav button.add{flex:none;width:60px;height:52px;margin:0 2px;background:var(--dark);color:#fff;border-radius:15px}
+  .nav button.add:active{background:var(--dark2)}
+  .nav svg{width:22px;height:22px}
+
+  .sheet{position:fixed;inset:0;z-index:60;display:none}
+  .sheet.on{display:block}
+  .sheet .bd{position:absolute;inset:0;background:rgba(20,16,12,.45);backdrop-filter:blur(2px)}
+  .sheet .pn{position:absolute;inset:auto 0 0 0;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;animation:up .22s ease-out}
+  @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet .grab{width:40px;height:4px;border-radius:99px;background:var(--line);margin:6px auto 12px}
+  .sheet h2{font-size:18px;letter-spacing:-.3px;margin-bottom:2px}
+  .sheet .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+
+  label.f{display:block;margin-bottom:11px}
+  label.f span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  .inp{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 13px;font-size:16px;outline:none}
+  .inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,178,104,.22)}
+  textarea.inp{height:78px;padding:11px 13px;resize:none;line-height:1.45}
+  .inp.big{height:60px;font-size:26px;font-weight:700;letter-spacing:-.5px;text-align:center}
+  .two{display:flex;gap:9px}
+  .two>*{flex:1}
+  .hint{font-size:12px;color:var(--muted);margin:-4px 0 12px}
+  .submit{width:100%;height:54px;border-radius:16px;background:var(--accent);color:#fff;font-size:16.5px;font-weight:700;margin-top:4px;box-shadow:0 10px 22px rgba(168,71,31,.28)}
+  .submit:active{background:var(--accent2)}
+
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);margin-bottom:10px}
+  .stat h3{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:8px}
+  .kpis{display:flex;gap:9px;margin-bottom:10px}
+  .kpi{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px;box-shadow:var(--shadow)}
+  .kpi b{display:block;font-size:19px;letter-spacing:-.4px}
+  .kpi small{display:block;font-size:11px;color:var(--muted);line-height:1.25}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:96px;padding-top:6px}
+  .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+  .bars .b i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(to top,var(--accent),var(--accent2));min-height:3px}
+  .bars .b u{font-size:10px;color:var(--muted);text-decoration:none}
+  .bars .b b{font-size:10.5px;color:var(--muted);font-weight:600}
+
+  .toast{position:fixed;inset:auto 0 auto 0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:80;display:flex;justify-content:center;pointer-events:none}
+  .toast div{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13.5px;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:.2s}
+  .toast.on div{opacity:1;transform:none}
+  .demo{background:var(--amberbg);color:var(--amber);font-size:12px;padding:7px 11px;border-radius:12px;margin-top:8px;text-align:center}
+  .foot{text-align:center;color:var(--muted);font-size:11.5px;padding:18px 0 4px}
+  .rowbtns{display:flex;gap:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <div class="brand">
+      <div class="mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e0b268" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h10M4 12h7M4 17h5"/><circle cx="17" cy="16" r="4"/>
+        </svg>
+      </div>
+      <div>
+        <b>ديڤي</b>
+        <small id="topSub">الديفيات و الريلانص</small>
+      </div>
+    </div>
+    <button class="iconbtn" onclick="openSettings()" aria-label="الإعدادات">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06A2 2 0 1 1 4.17 16.9l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06A2 2 0 1 1 7.1 4.17l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </div>
+
+  <section id="viewHome">
+    <div class="hero">
+      <div class="cap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M5 10l7-7 7 7"/></svg>
+        <span>الفلوس اللي كتسنّى ف الديڤيات</span>
+      </div>
+      <div class="big"><b id="hTotal">0</b><span>درهم</span></div>
+      <div class="row">
+        <div class="cell">
+          <b id="hWait">0</b>
+          <small>في الانتظار</small>
+        </div>
+        <div class="cell hot">
+          <b id="hDue">0</b>
+          <small>خاصهم رد</small>
+        </div>
+        <div class="cell">
+          <b id="hWon">0</b>
+          <small>ربحت هاد الشهر</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <div class="list" id="list"></div>
+    <div class="foot" id="footNote"></div>
+  </section>
+
+  <section id="viewStats" style="display:none">
+    <div class="kpis" style="margin-top:10px">
+      <div class="kpi"><b id="sWonAmt">0</b><small>ربحت هاد الشهر (درهم)</small></div>
+      <div class="kpi"><b id="sWinRate">0%</b><small>نسبة الديفيات اللي ربحت</small></div>
+    </div>
+    <div class="stat">
+      <h3>الديڤيات حسب الحالة</h3>
+      <div class="bars" id="sBars"></div>
+    </div>
+    <div class="stat">
+      <h3>الديڤيات اللي ربحت ف آخر 6 شهور (درهم)</h3>
+      <div class="bars" id="sMonths"></div>
+    </div>
+    <div class="stat" id="sAlertBox" style="display:none">
+      <h3>ديڤيات مهملة</h3>
+      <div id="sAlert" style="font-size:13.5px;color:var(--muted)"></div>
+    </div>
+    <div class="stat">
+      <h3>الرقم اللي كيمشي مزيان</h3>
+      <div style="font-size:13.5px;color:var(--muted)" id="sAdvice"></div>
+    </div>
+    <div class="foot">البيانات كلها محفوظة ف الهاتف ديالك، بلا كونط و بلا إنترنت.</div>
+  </section>
+</div>
+
+<div class="nav">
+  <div class="in">
+    <button id="navHome" class="on" onclick="go('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+      <span>الديڤيات</span>
+    </button>
+    <button class="add" onclick="openAdd()" aria-label="زيد ديڤي">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button id="navStats" onclick="go('stats')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+      <span>الحساب</span>
+    </button>
+  </div>
+</div>
+
+<div class="sheet" id="addSheet">
+  <div class="bd" onclick="closeAdd()"></div>
+  <div class="pn">
+    <div class="grab"></div>
+    <h2 id="addTitle">زيد ديڤي جديد</h2>
+    <div class="sub">غير الاسم، المبلغ و شنو غادي دير. 20 ثانية و صافي.</div>
+    <label class="f"><span>اسم الكليان</span>
+      <input class="inp" id="fClient" placeholder="مثلا: سعيد" autocomplete="off">
+    </label>
+    <label class="f"><span>النمرة ديال واتساب (اختياري، باش تصيفط الريلانص بكليك)</span>
+      <input class="inp" id="fPhone" type="tel" inputmode="tel" placeholder="06 00 00 00 00" autocomplete="off">
+    </label>
+    <label class="f"><span>شنو الديڤي</span>
+      <textarea class="inp" id="fJob" placeholder="مثلا: تصليح سخان + تبديل الروبيني"></textarea>
+    </label>
+    <label class="f"><span>المبلغ (درهم)</span>
+      <input class="inp big" id="fAmount" type="number" inputmode="numeric" placeholder="0">
+    </label>
+    <label class="f"><span>تاريخ ما صيفطتي الديڤي</span>
+      <input class="inp" id="fDate" type="date">
+    </label>
+    <button class="submit" onclick="submitAdd()" id="addBtn">زيد الديڤي</button>
+    <div style="height:6px"></div>
+  </div>
+</div>
+
+<div class="sheet" id="detailSheet">
+  <div class="bd" onclick="closeDetail()"></div>
+  <div class="pn" id="detailBody"></div>
+</div>
+
+<div class="sheet" id="settingsSheet">
+  <div class="bd" onclick="closeSettings()"></div>
+  <div class="pn">
+    <div class="grab"></div>
+    <h2>الإعدادات</h2>
+    <div class="sub">غير جوج حوايج و كتولي الأداة ديالك.</div>
+    <label class="f"><span>سميتك (كتبان ف آخر الريلانص)</span>
+      <input class="inp" id="sName" placeholder="مثلا: ياسين — الترصيص">
+    </label>
+    <label class="f"><span>من بعد شحال من يوم تحب نذكّرك باش تريلانسي؟</span>
+      <input class="inp" id="sDelay" type="number" inputmode="numeric" min="1" max="30">
+    </label>
+    <button class="submit" onclick="saveSettings()">سجّل</button>
+    <div style="height:18px"></div>
+    <h2 style="font-size:15px">نسخة احتياطية</h2>
+    <div class="sub">البيانات ف الهاتف. إلا بدّلتي الهاتف، خد النسخة و لصقها هنا ف الهاتف الجديد.</div>
+    <textarea class="inp" id="sBackup" style="height:96px;font-size:12px;direction:ltr;text-align:left"></textarea>
+    <div class="rowbtns">
+      <button class="btn sm" onclick="copyBackup()">خد النسخة</button>
+      <button class="btn sm" onclick="importBackup()">رجّع النسخة</button>
+      <button class="btn sm" onclick="wipeAll()" style="color:var(--red)">حيّد كلشي</button>
+    </div>
+    <div style="height:6px"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><div id="toastTxt"></div></div>
+<script>
+/* ديڤي — تتبع الديڤيات و الريلانص. كلشي محلي ف الهاتف. */
+const KEY = 'devi.v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+
+let state = load();
+let filter = 'all';
+let editingId = null;
+let detailId = null;
+
+function load(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    if(raw && Array.isArray(raw.devis)) return {settings: Object.assign({name:'', delay:3}, raw.settings||{}), devis: raw.devis};
+  }catch(e){}
+  return {settings:{name:'', delay:3}, devis:[]};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ toast('ما قدرتش نسجل. المساحة عامرة ف الهاتف.'); } }
+
+function iso(d){ return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function today(){ return iso(new Date()); }
+function parseD(s){ const p = String(s||today()).split('-').map(Number); return new Date(p[0], (p[1]||1)-1, p[2]||1); }
+function daysSince(s){ return Math.max(0, Math.round((parseD(today()) - parseD(s)) / 86400000)); }
+function fmt(n){ return new Intl.NumberFormat('fr-FR').format(Math.round(Number(n)||0)); }
+function monthKey(s){ return String(s||'').slice(0,7); }
+function thisMonth(){ return today().slice(0,7); }
+
+function waPhone(raw){
+  let d = String(raw||'').replace(/\D/g, '');
+  if(!d) return '';
+  if(d.indexOf('00') === 0) d = d.slice(2);
+  if(d.indexOf('212') === 0) return d;
+  if(d.charAt(0) === '0') return '212' + d.slice(1);
+  if(d.length === 9 && /^[5-7]/.test(d)) return '212' + d;
+  return d;
+}
+
+/* ---------- منطق الديڤي ---------- */
+function lastTouch(dv){ return (dv.relances && dv.relances.length) ? dv.relances[dv.relances.length-1] : dv.sentAt; }
+function relanceCount(dv){ return (dv.relances || []).length; }
+function isDue(dv){ return dv.status === 'wait' && daysSince(lastTouch(dv)) >= Number(state.settings.delay || 3); }
+function daysWaiting(dv){ return daysSince(dv.sentAt); }
+
+function relanceMsg(dv){
+  const n = relanceCount(dv);
+  const sign = state.settings.name ? '\n' + state.settings.name : '';
+  const amt = fmt(dv.amount) + ' درهم';
+  const job = dv.job ? ' ديال ' + dv.job : '';
+  if(n === 0) return 'سلام ' + dv.client + ' 👋\nهادي غير باش نتأكد واش توصلاتك الديڤي' + job + ' (' + amt + ').\nإلا عندك شي سؤال أنا هنا.' + sign;
+  if(n === 1) return 'سلام ' + dv.client + '،\nباقي كنسنى ردك على الديڤي' + job + ' (' + amt + '). واش نقدر نجاوبك على شي حاجة باش نبداو؟' + sign;
+  return 'سلام ' + dv.client + '،\nهادا آخر تذكير ديالي على الديڤي' + job + ' (' + amt + ').\nإلا ما بغيتيش دابا ما عندي مشكل، غير قول ليا و نحيّدها من اللائحة.' + sign;
+}
+function devisMsg(dv){
+  const l = [];
+  l.push('الديڤي ديال: ' + (dv.job || 'الخدمة'));
+  l.push('المبلغ: ' + fmt(dv.amount) + ' درهم');
+  l.push('التاريخ: ' + dv.sentAt.split('-').reverse().join('/'));
+  if(state.settings.name) l.push('من عند: ' + state.settings.name);
+  return l.join('\n');
+}
+
+/* ---------- العرض ---------- */
+function waiting(){ return state.devis.filter(d => d.status === 'wait'); }
+function totalPending(){ return waiting().reduce((s, d) => s + (Number(d.amount)||0), 0); }
+function dueList(){ return waiting().filter(isDue); }
+function wonThisMonth(){ return state.devis.filter(d => d.status === 'won' && monthKey(d.closedAt || d.sentAt) === thisMonth()); }
+
+function render(){
+  const w = waiting(), due = dueList(), won = wonThisMonth();
+  $('hTotal').textContent = fmt(totalPending());
+  $('hWait').textContent = w.length;
+  $('hDue').textContent = due.length;
+  $('hWon').textContent = won.length;
+  $('topSub').textContent = state.settings.name ? state.settings.name : 'الديفيات و الريلانص';
+
+  const counts = {
+    all: state.devis.length,
+    due: due.length,
+    wait: w.length,
+    won: state.devis.filter(d => d.status === 'won').length,
+    lost: state.devis.filter(d => d.status === 'lost').length
+  };
+  const chips = [
+    ['all', 'الكل', counts.all],
+    ['due', 'خاصهم رد', counts.due],
+    ['wait', 'في الانتظار', counts.wait],
+    ['won', 'ربحت', counts.won],
+    ['lost', 'خسرت', counts.lost]
+  ];
+  $('chips').innerHTML = chips.map(c =>
+    '<button class="chip ' + (filter === c[0] ? 'on' : '') + '" onclick="setFilter(\'' + c[0] + '\')">' + c[1] + ' <span class="n">' + c[2] + '</span></button>'
+  ).join('');
+
+  let rows = state.devis.slice();
+  if(filter === 'due') rows = rows.filter(isDue);
+  else if(filter === 'wait') rows = rows.filter(d => d.status === 'wait');
+  else if(filter === 'won') rows = rows.filter(d => d.status === 'won');
+  else if(filter === 'lost') rows = rows.filter(d => d.status === 'lost');
+
+  rows.sort((a, b) => {
+    const da = isDue(a) ? 0 : 1, db = isDue(b) ? 0 : 1;
+    if(da !== db) return da - db;
+    const wa = a.status === 'wait' ? 0 : 1, wb = b.status === 'wait' ? 0 : 1;
+    if(wa !== wb) return wa - wb;
+    if(a.status === 'wait') return parseD(a.sentAt) - parseD(b.sentAt);
+    return parseD(b.closedAt || b.sentAt) - parseD(a.closedAt || a.sentAt);
+  });
+
+  if(!rows.length){
+    $('list').innerHTML = emptyBox();
+  } else {
+    $('list').innerHTML = rows.map(cardHTML).join('');
+  }
+  $('footNote').textContent = state.devis.length ? '' : '';
+  if($('viewStats').style.display !== 'none') renderStats();
+}
+
+function emptyBox(){
+  if(filter === 'all') return '<div class="empty"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><b>ما كاين حتى ديڤي</b><p>أول ديڤي كتصيفط، سجّلو هنا. من بعد 3 أيام كنذكّرك باش تريلانسي، و ما كيبقى حتى واحد كيتنسى.</p></div>';
+  if(filter === 'due') return '<div class="empty"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></div><b>ما كاين حتى واحد خاصو رد</b><p>كل الديڤيات متبوعين. رجع لهاد الصفحة من بعد، ولا زيد ديڤي جديد.</p></div>';
+  return '<div class="empty"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><b>والو هنا</b><p>ما كاين حتى ديڤي ف هاد الخانة.</p></div>';
+}
+
+function cardHTML(dv){
+  const due = isDue(dv), rc = relanceCount(dv), dw = daysWaiting(dv);
+  const cls = 'card ' + dv.status + (due ? ' due' : '');
+  const tags = [];
+  tags.push('<span class="tag ' + (dv.status === 'won' ? 'ok' : '') + '">' + (dv.status === 'won' ? 'ربحت' : dv.status === 'lost' ? 'خسرت' : 'في الانتظار') + '</span>');
+  tags.push('<span class="tag">' + (dw === 0 ? 'صيفطتو اليوم' : 'من ' + dw + ' يوم') + '</span>');
+  if(dv.status === 'wait' && rc > 0) tags.push('<span class="tag">' + rc + ' ريلانص</span>');
+  if(due) tags.push('<span class="tag due">' + (daysSince(lastTouch(dv)) === 0 ? 'ريلانص اليوم' : 'خاصو رد من ' + daysSince(lastTouch(dv)) + ' يوم') + '</span>');
+  if(dv.status === 'wait' && dw >= 14 && !due) tags.push('<span class="tag warn">مهمل</span>');
+
+  const acts = dv.status === 'wait'
+    ? '<button class="btn wa" onclick="event.stopPropagation();doRelance(\'' + dv.id + '\')">' +
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.5-4.8c-.4-.7-.7-1.5-.6-2.1 0-.5.4-1.1.7-1.4.2-.2.4-.2.6-.2h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .5.5.9 1.6 2 2.5 2.4.2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.3 0 .2 0 .8-.2 1.1Z"/></svg>' +
+        (rc === 0 ? 'ريلانص واتساب' : 'ريلانص آخر') + '</button>' +
+      '<button class="btn ok" onclick="event.stopPropagation();setStatus(\'' + dv.id + '\',\'won\')">ربحت</button>' +
+      '<button class="btn no" onclick="event.stopPropagation();setStatus(\'' + dv.id + '\',\'lost\')">خسرت</button>'
+    : '<button class="btn ghost" onclick="event.stopPropagation();setStatus(\'' + dv.id + '\',\'wait\')">رجّعو للانتظار</button>' +
+      '<button class="btn ghost" onclick="event.stopPropagation();doRelance(\'' + dv.id + '\')">صيفط رسالة</button>';
+
+  return '<div class="' + cls + '" onclick="openDetail(\'' + dv.id + '\')">' +
+    '<div class="stripe"></div>' +
+    '<div class="r1"><div style="min-width:0"><div class="who">' + esc(dv.client) + '</div>' +
+    (dv.job ? '<div class="job">' + esc(dv.job) + '</div>' : '') + '</div>' +
+    '<div class="amt">' + fmt(dv.amount) + '<i>درهم</i></div></div>' +
+    '<div class="meta">' + tags.join('') + '</div>' +
+    '<div class="acts">' + acts + '</div></div>';
+}
+
+function renderStats(){
+  const closed = state.devis.filter(d => d.status === 'won' || d.status === 'lost');
+  const won = state.devis.filter(d => d.status === 'won');
+  const lost = state.devis.filter(d => d.status === 'lost');
+  const wonM = wonThisMonth();
+  $('sWonAmt').textContent = fmt(wonM.reduce((s, d) => s + (Number(d.amount)||0), 0));
+  $('sWinRate').textContent = closed.length ? Math.round(won.length / closed.length * 100) + '%' : '—';
+
+  const st = [['في الانتظار', waiting().length], ['ربحت', won.length], ['خسرت', lost.length]];
+  const max1 = Math.max(1, ...st.map(x => x[1]));
+  $('sBars').innerHTML = st.map(x =>
+    '<div class="b"><b>' + x[1] + '</b><i style="height:' + Math.round(x[1] / max1 * 100) + '%;background:' + (x[0] === 'ربحت' ? 'linear-gradient(to top,#2f6b47,#4d9a6d)' : x[0] === 'خسرت' ? 'linear-gradient(to top,#6f6a63,#9c948a)' : 'linear-gradient(to top,var(--accent),var(--accent2))') + '"></i><u>' + x[0] + '</u></div>'
+  ).join('');
+
+  const months = [];
+  const now = new Date();
+  for(let i = 5; i >= 0; i--){
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const k = iso(d).slice(0, 7);
+    const sum = won.filter(x => monthKey(x.closedAt || x.sentAt) === k).reduce((s, x) => s + (Number(x.amount)||0), 0);
+    months.push([d.toLocaleDateString('ar-MA', {month:'short'}), sum]);
+  }
+  const max2 = Math.max(1, ...months.map(m => m[1]));
+  $('sMonths').innerHTML = months.map(m =>
+    '<div class="b"><b>' + (m[1] ? fmt(m[1]) : '') + '</b><i style="height:' + Math.round(m[1] / max2 * 100) + '%"></i><u>' + m[0] + '</u></div>'
+  ).join('');
+
+  const stale = waiting().filter(d => daysWaiting(d) >= 14);
+  if(stale.length){
+    $('sAlertBox').style.display = '';
+    $('sAlert').innerHTML = stale.map(d => '• ' + esc(d.client) + ' — ' + fmt(d.amount) + ' درهم، من ' + daysWaiting(d) + ' يوم').join('<br>');
+  } else {
+    $('sAlertBox').style.display = 'none';
+  }
+
+  const w = waiting(), t = totalPending();
+  let adv;
+  if(!state.devis.length) adv = 'سجّل أول ديڤي صيفطتي. من بعد 3 أيام كنذكّرك عليه، و كتبان ليك الديفيات اللي كتنسى.';
+  else if(!w.length) adv = 'ما عندك حتى ديڤي ف الانتظار. سجّل الديفيات اللي صيفطتي اليوم باش ما يتنساوش.';
+  else adv = 'عندك ' + w.length + ' ديڤي كيتسنى، بقيمة ' + fmt(t) + ' درهم. أقدم واحد من ' + Math.max(...w.map(daysWaiting)) + ' يوم' + (dueList().length ? '، و ' + dueList().length + ' خاصهم رد اليوم.' : '.');
+  $('sAdvice').textContent = adv;
+}
+
+/* ---------- الحركات ---------- */
+function setFilter(f){ filter = f; render(); }
+function go(v){
+  $('viewHome').style.display = v === 'home' ? '' : 'none';
+  $('viewStats').style.display = v === 'stats' ? '' : 'none';
+  $('navHome').classList.toggle('on', v === 'home');
+  $('navStats').classList.toggle('on', v === 'stats');
+  if(v === 'stats') renderStats(); else render();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function setStatus(id, st){
+  const dv = state.devis.find(d => d.id === id); if(!dv) return;
+  if(st === 'won' && dv.status !== 'won'){
+    if(!confirm('ربحت الديڤي ديال ' + dv.client + ' (' + fmt(dv.amount) + ' درهم)؟')) return;
+    dv.status = 'won'; dv.closedAt = today(); toast('مبروك، تسجل ديڤي مربوح ✓');
+  } else if(st === 'lost'){
+    dv.status = 'lost'; dv.closedAt = today(); toast('تسجل. الديڤي تحيّد من الانتظار.');
+  } else {
+    dv.status = 'wait'; delete dv.closedAt; toast('رجع للانتظار');
+  }
+  save(); render(); if(detailId === id) openDetail(id);
+}
+
+function doRelance(id){
+  const dv = state.devis.find(d => d.id === id); if(!dv) return;
+  const phone = waPhone(dv.phone);
+  const url = 'https://wa.me/' + (phone || '') + '?text=' + encodeURIComponent(relanceMsg(dv));
+  window.open(url, '_blank');
+  dv.relances = dv.relances || [];
+  dv.relances.push(today());
+  save(); render(); if(detailId === id) openDetail(id);
+  toast(phone ? 'تحل واتساب. ملي تصيفط، الريلانص تسجل.' : 'تحل واتساب بلا نمرة. الريلانص تسجل.');
+}
+
+function openAdd(id){
+  editingId = id || null;
+  const dv = id ? state.devis.find(d => d.id === id) : null;
+  $('addTitle').textContent = dv ? 'بدّل الديڤي' : 'زيد ديڤي جديد';
+  $('addBtn').textContent = dv ? 'سجّل التبديل' : 'زيد الديڤي';
+  $('fClient').value = dv ? dv.client : '';
+  $('fPhone').value = dv ? (dv.phone || '') : '';
+  $('fJob').value = dv ? (dv.job || '') : '';
+  $('fAmount').value = dv ? dv.amount : '';
+  $('fDate').value = dv ? dv.sentAt : today();
+  $('addSheet').classList.add('on');
+  setTimeout(() => $('fClient').focus(), 250);
+}
+function closeAdd(){ $('addSheet').classList.remove('on'); editingId = null; }
+
+function submitAdd(){
+  const client = $('fClient').value.trim();
+  const amount = Number(String($('fAmount').value).replace(/[^\d.]/g, ''));
+  if(!client){ toast('كتب اسم الكليان'); $('fClient').focus(); return; }
+  if(!amount || amount <= 0){ toast('كتب المبلغ'); $('fAmount').focus(); return; }
+  const payload = {
+    client: client,
+    phone: $('fPhone').value.trim(),
+    job: $('fJob').value.trim(),
+    amount: amount,
+    sentAt: $('fDate').value || today()
+  };
+  if(editingId){
+    Object.assign(state.devis.find(d => d.id === editingId), payload);
+    toast('تبدل ✓');
+  } else {
+    state.devis.unshift(Object.assign({id: 'd' + Date.now() + Math.floor(Math.random()*999), status:'wait', relances:[], createdAt: today()}, payload));
+    toast('تزاد ✓ من بعد ' + (state.settings.delay||3) + ' أيام كنذكّرك');
+  }
+  save(); closeAdd(); filter = 'all'; render();
+}
+
+function openDetail(id){
+  const dv = state.devis.find(d => d.id === id); if(!dv) return;
+  detailId = id;
+  const rc = relanceCount(dv);
+  const rows = [];
+  rows.push('<div class="grab"></div>');
+  rows.push('<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><h2>' + esc(dv.client) + '</h2><div class="sub" style="margin:2px 0 0">' + (dv.job ? esc(dv.job) : 'بلا وصف') + '</div></div><div class="amt" style="font-size:24px">' + fmt(dv.amount) + '<i>درهم</i></div></div>');
+  rows.push('<div class="meta" style="margin-top:10px"><span class="tag">صيفطتو: ' + dv.sentAt.split('-').reverse().join('/') + '</span><span class="tag">' + (dv.status === 'wait' ? 'من ' + daysWaiting(dv) + ' يوم' : dv.status === 'won' ? 'ربحت' : 'خسرت') + '</span>' + (rc ? '<span class="tag">' + rc + ' ريلانص</span>' : '') + (dv.phone ? '<span class="tag">' + esc(dv.phone) + '</span>' : '') + '</div>');
+  rows.push('<div class="acts" style="margin-top:14px">' +
+    '<button class="btn wa" onclick="doRelance(\'' + dv.id + '\')">ريلانص واتساب</button>' +
+    '<button class="btn" onclick="copyDevis(\'' + dv.id + '\')">نسخ الديڤي</button></div>');
+  rows.push('<div class="acts">' +
+    (dv.phone ? '<button class="btn" onclick="window.location.href=\'tel:' + esc(dv.phone) + '\'">عيّط</button>' : '') +
+    '<button class="btn" onclick="openAdd(\'' + dv.id + '\');closeDetail()">بدّل</button>' +
+    '<button class="btn" style="color:var(--red)" onclick="delDevis(\'' + dv.id + '\')">حيّد</button></div>');
+  if(rc) rows.push('<div class="hint" style="margin-top:12px">آخر ريلانص: ' + (dv.relances[dv.relances.length-1] || '').split('-').reverse().join('/') + '</div>');
+  rows.push('<div class="hint" style="margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;white-space:pre-wrap;color:var(--ink);font-size:13px">' + esc(relanceMsg(dv)) + '</div>');
+  rows.push('<div style="height:6px"></div>');
+  $('detailBody').innerHTML = rows.join('');
+  $('detailSheet').classList.add('on');
+}
+function closeDetail(){ $('detailSheet').classList.remove('on'); detailId = null; }
+
+function delDevis(id){
+  const dv = state.devis.find(d => d.id === id); if(!dv) return;
+  if(!confirm('تحيّد الديڤي ديال ' + dv.client + '؟ ما غاديش ترجع.')) return;
+  state.devis = state.devis.filter(d => d.id !== id);
+  save(); closeDetail(); render(); toast('تحيّد');
+}
+
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  ta.remove(); return Promise.resolve();
+}
+function copyDevis(id){
+  const dv = state.devis.find(d => d.id === id); if(!dv) return;
+  copyText(devisMsg(dv)).then(() => toast('تنسخ. لصقو ف واتساب.'));
+}
+
+function openSettings(){
+  $('sName').value = state.settings.name || '';
+  $('sDelay').value = state.settings.delay || 3;
+  $('sBackup').value = JSON.stringify(state);
+  $('settingsSheet').classList.add('on');
+}
+function closeSettings(){ $('settingsSheet').classList.remove('on'); }
+function saveSettings(){
+  state.settings.name = $('sName').value.trim();
+  const d = Number($('sDelay').value);
+  state.settings.delay = (d >= 1 && d <= 30) ? d : 3;
+  save(); render(); closeSettings(); toast('تسجل ✓');
+}
+function copyBackup(){ copyText(JSON.stringify(state)).then(() => toast('تنسخ. حافظ عليه ف بلاصة آمنة.')); }
+function importBackup(){
+  const txt = $('sBackup').value.trim();
+  if(!txt) return toast('لصق النسخة هنا الأول');
+  try{
+    const obj = JSON.parse(txt);
+    if(!obj || !Array.isArray(obj.devis)) throw 0;
+    state = {settings: Object.assign({name:'', delay:3}, obj.settings||{}), devis: obj.devis};
+    save(); render(); openSettings(); toast('رجعت النسخة ✓');
+  }catch(e){ toast('هادشي ماشي نسخة صحيحة'); }
+}
+function wipeAll(){
+  if(!confirm('تحيّد كل الديڤيات؟ ما غاديش ترجع.')) return;
+  state = {settings:{name:'', delay:3}, devis:[]}; save(); render(); openSettings(); toast('كلشي تحيّد');
+}
+
+let toastT;
+function toast(msg){
+  $('toastTxt').textContent = msg;
+  $('toast').classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => $('toast').classList.remove('on'), 2300);
+}
+
+/* ---------- تجربة ---------- */
+if(new URLSearchParams(location.search).has('demo') && !state.devis.length){
+  const D = n => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); };
+  state = {settings:{name:'', delay:3}, devis:[
+    {id:'x1', client:'سعيد', phone:'0612345678', job:'تصليح سخان + تبديل الروبيني', amount:850, sentAt:D(9), status:'wait', relances:[D(7), D(4)]},
+    {id:'x2', client:'مقهى الأمل', phone:'0655443322', job:'تركيب 3 مكيفات ف الصالة', amount:7200, sentAt:D(5), status:'wait', relances:[D(2)]},
+    {id:'x3', client:'خديجة', phone:'', job:'صباغة صالون و مطبخ', amount:2600, sentAt:D(16), status:'wait', relances:[]},
+    {id:'x4', client:'مول الدار — حي السلام', phone:'', job:'إصلاح باب الكراج', amount:1200, sentAt:D(21), status:'won', closedAt:D(6), relances:[D(18)]},
+    {id:'x5', client:'رضا', phone:'', job:'تبديل بلاط الحمام', amount:3400, sentAt:D(24), status:'lost', closedAt:D(10), relances:[D(20)]}
+  ]};
+  save();
+}
+
+render();
+</script>
+</body>
+</html>
