@@ -361,6 +361,62 @@ function devisMsg(dv){
   return l.join('\n');
 }
 
+/* ---------- تذكير ف تقويم الهاتف ---------- */
+function nextChaseDate(dv){
+  const d = parseD(lastTouch(dv));
+  d.setDate(d.getDate() + Number(state.settings.delay || 3));
+  const nd = iso(d);
+  return nd < today() ? today() : nd;
+}
+function icsEsc(s){
+  return String(s == null ? '' : s)
+    .replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,')
+    .replace(/\r?\n/g, '\\n');
+}
+function icsFold(line){
+  const enc = (typeof TextEncoder !== 'undefined') ? new TextEncoder() : null;
+  const bl = ch => enc ? enc.encode(ch).length : ch.length;
+  let out = '', cur = '', n = 0;
+  for(const ch of line){
+    const b = bl(ch);
+    if(n + b > 72){ out += cur + '\r\n '; cur = ch; n = b; }
+    else { cur += ch; n += b; }
+  }
+  return out + cur;
+}
+function icsFor(dv){
+  const day = nextChaseDate(dv).replace(/-/g, '');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const title = 'ريلانص: ' + dv.client + (dv.job ? ' — ' + dv.job : '');
+  const desc = 'ديڤي ' + fmt(dv.amount) + ' درهم\n' + relanceMsg(dv);
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Devi//Relance//AR', 'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'UID:' + dv.id + '-' + day + '@devi',
+    'DTSTAMP:' + stamp,
+    'DTSTART:' + day + 'T090000',
+    'DTEND:' + day + 'T093000',
+    'SUMMARY:' + icsEsc(title),
+    'DESCRIPTION:' + icsEsc(desc),
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(title), 'TRIGGER:-PT0M', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'
+  ];
+  return lines.map(icsFold).join('\r\n') + '\r\n';
+}
+function addToCal(id){
+  const dv = state.devis.find(d => d.id === id); if(!dv) return;
+  const name = 'relance-' + nextChaseDate(dv) + '.ics';
+  try{
+    const blob = new Blob([icsFor(dv)], {type:'text/calendar;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { try{ URL.revokeObjectURL(url); a.remove(); }catch(e){} }, 1500);
+    toast('التذكير تحمّل. حلو من التنزيلات و زيدو ف التقويم.');
+  }catch(e){ toast('ما قدرتش نوجد التذكير.'); }
+}
+
 /* ---------- العرض ---------- */
 function waiting(){ return state.devis.filter(d => d.status === 'wait'); }
 function totalPending(){ return waiting().reduce((s, d) => s + (Number(d.amount)||0), 0); }
@@ -577,6 +633,12 @@ function openDetail(id){
   rows.push('<div class="acts" style="margin-top:14px">' +
     '<button class="btn wa" onclick="doRelance(\'' + dv.id + '\')">ريلانص واتساب</button>' +
     '<button class="btn" onclick="copyDevis(\'' + dv.id + '\')">نسخ الديڤي</button></div>');
+  if(dv.status === 'wait'){
+    const ndTxt = nextChaseDate(dv).split('-').reverse().slice(0, 2).join('/');
+    rows.push('<div class="acts" style="margin-top:8px"><button class="btn" style="flex:1" onclick="addToCal(\'' + dv.id + '\')">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>' +
+      'تذكير ف التقويم — ' + ndTxt + '</button></div>');
+  }
   rows.push('<div class="acts">' +
     (dv.phone ? '<button class="btn" onclick="window.location.href=\'tel:' + esc(dv.phone) + '\'">عيّط</button>' : '') +
     '<button class="btn" onclick="openAdd(\'' + dv.id + '\');closeDetail()">بدّل</button>' +
@@ -661,3 +723,4 @@ render();
 </script>
 </body>
 </html>
+
